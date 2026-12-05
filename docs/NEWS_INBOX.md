@@ -27,3 +27,13 @@ A Cursor planning agent should review these items and fold the useful ones into 
 
 - [x] Bump the Gradle wrapper 8.11.1 to 8.14.8 (or 9.9.2 if you move off 8.x) and commit the regenerated wrapper jar and distributionSha256Sum — the patch fixes four High build-tool vulnerabilities (SFTP host keys, snapshot dependency verification, TestKit temp dir, daemon registry). It also picks up the 9.3 Critical version-catalog code-execution fix this wrapper lacks. Run ./gradlew wrapper --gradle-version=<ver> in the wrapper (gradle/wrapper/). Label: `[AGENT]` · Priority: P2 · https://docs.gradle.org/8.14.8/release-notes.html (synced to BUILD_PLAN)
 - [ ] Decide whether to verify your identity and register this app with Google before January 2027 — if yes, create an Android Developer Console account and register the package name(s) with the SHA-256 of the GitHub Releases signing key (plus F-Droid's key if F-Droid re-signs it); if no, add an "advanced flow" install note to the README. The app is sideloaded (GitHub Releases/Obtainium/F-Droid), exactly the installs the rollout gates, and this is a personal identity/policy call. Label: `[HUMAN]` · Priority: P2 · https://developer.android.com/blog/posts/android-developer-verification-2027 (inbox only: no /build-parsed human group on this board)
+
+## 2026-12-05
+
+**News and updates**
+
+- Android 18 [Beta 1](https://developer.android.com/blog/posts/the-first-beta-of-android-18) (Dec 4, API 38, platform stability targeted for February) adds per-process soft memory limits for processes running a service with no visible UI, including most foreground service types: crossing the limit doesn't kill the app, but the kernel evicts cold pages and swaps idle heap, so a monitor with a big working set gets slower. `WakeMonitorService` is a long-running `specialUse` foreground service in the main process, next to the notification listener.
+
+**Tasks for the planning agent**
+
+- [ ] Leave the wake monitor running overnight on an Android 18 Beta 1 emulator and check its memory against the new soft limit (dumpsys meminfo Memory Budget) and whether any wake events are missed — the monitor runs for hours without UI, exactly what the soft limits target, and missed events would break attribution. Label: `[AGENT]` · Priority: P3 · https://developer.android.com/blog/posts/the-first-beta-of-android-18
